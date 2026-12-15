@@ -83,17 +83,19 @@ class FileFormat(unittest.TestCase):
 
 
 class NestNote(unittest.TestCase):
-    def test_printed_once_with_chains_and_pr_for_ethereum(self):
+    def test_closure_printed_once_for_coverage_problems(self):
         _, out = run('--log', str(FIXTURES / 'rotkehlchen.log'))
-        self.assertEqual(out.count('nuthatch-org/rotki-nuthatch'), 1)
-        self.assertEqual(out.count('pull/13686'), 1)
-        self.assertIn('(ethereum, gnosis, scroll affected here)', out)
+        self.assertEqual(out.count('Our rotki fork is closed.'), 1)
+        self.assertNotIn('nuthatch-org/rotki-nuthatch', out)
+        self.assertIn('https://github.com/rotki/rotki', out)
 
-    def test_other_evm_chain_gets_fork_only(self):
+    def test_other_evm_chain_gets_upstream_guidance(self):
         line = ('[19/11/2026 09:00:00 CET] WARNING rotkehlchen.chain.evm.transactions T: Skipping base '
                 'transactions query for 0x1 from 1 to 2, since no configured indexer covers it: x\n')
         note = doctor.nest_note(doctor.scan(doctor.iter_records([line], 'x'))['hits'])
-        self.assertIn('rotki-nuthatch', note)
+        self.assertIn('Our rotki fork is closed.', note)
+        self.assertIn('https://github.com/rotki/rotki', note)
+        self.assertNotIn('rotki-nuthatch', note)
         self.assertNotIn('13686', note)
 
     def test_no_coverage_problem_no_note(self):

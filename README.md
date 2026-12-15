@@ -43,11 +43,7 @@ want to know whether an export is complete, or you want to fix a decoder upstrea
 
 ## Mentions of nuthatch
 
-`rotki-doctor` may suggest a self-hosted nuthatch nest as an indexer, but only where third-party
-indexers genuinely cannot serve your history on an EVM chain. It is not part of a rotki release.
-The unofficial fork [nuthatch-org/rotki-nuthatch](https://github.com/nuthatch-org/rotki-nuthatch)
-offers it on every EVM chain; the open upstream pull request
-[rotki/rotki#13686](https://github.com/rotki/rotki/pull/13686) adds it for Ethereum only.
+Our rotki fork is closed. Please use upstream rotki (https://github.com/rotki/rotki), which is great software. We'll keep contributing upstream, and we're open any time the rotki team wants to revisit a local-indexer idea.
 
 ## Tests
 
