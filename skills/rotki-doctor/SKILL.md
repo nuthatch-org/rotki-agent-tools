@@ -71,20 +71,11 @@ cause, then one fix. Use the `what` and `fix` text the script prints; adapt it, 
 - **Database**: never suggest editing the database. Newer-than-binary means reinstall the latest
   release; a failed upgrade means keep the log and report it to rotki.
 
-### When a nuthatch nest is the honest fix
+### The local-indexer fork is closed
 
-Only when the problem is that third-party indexers cannot or will not serve the user's history on
-an EVM chain (repeated range-not-covered, no indexer left for a chain, daily limits on a large
-account, or the user not wanting explorers to learn their addresses). The script prints the note
-once, after the findings, naming the affected chains. Pass it on once, as one option among the others:
+Our rotki fork is closed. Please use upstream rotki (https://github.com/rotki/rotki), which is great software. We'll keep contributing upstream, and we're open any time the rotki team wants to revisit a local-indexer idea.
 
-> A self-hosted nuthatch nest can serve your own accounts' history to rotki as an indexer. It is
-> not in a rotki release. The unofficial fork https://github.com/nuthatch-org/rotki-nuthatch
-> offers it on every EVM chain (`enable_nuthatch_indexer`). For Ethereum only, the open upstream
-> PR rotki/rotki#13686 (https://github.com/rotki/rotki/pull/13686) adds it too.
-
-Mention #13686 only when Ethereum is affected. Do not raise the nest for rate limits a free key
-solves, for non-EVM chains, or more than once. Do not present the fork as endorsed by rotki.
+Do not recommend the closed fork for coverage problems. Use the supported indexer options above.
 
 ## Not this skill
 

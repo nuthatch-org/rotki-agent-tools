@@ -64,29 +64,18 @@ def sig(id, category, title, pattern, explain, fix, source, keys=()):
     return Signature(id, category, title, re.compile(pattern), explain, fix, source, keys)
 
 
-NEST_UPSTREAM_PR = 'https://github.com/rotki/rotki/pull/13686'
-NEST_FORK = 'https://github.com/nuthatch-org/rotki-nuthatch'
 COVERAGE_IDS = ('range_not_covered', 'no_indexers', 'transactions_not_added')
 
 
 def nest_note(hits: dict) -> str | None:
-    """One mention of a nuthatch nest for coverage problems, whatever the number of hits.
-    Upstream #13686 is Ethereum-only; the fork offers the nest on every EVM chain."""
-    chains = set()
-    for sid in COVERAGE_IDS:
-        if sid in hits:
-            chains.update(c.lower() for c in getattr(hits[sid], 'keys', {}).get('chain', {}))
-    if not chains:
+    if not any(sid in hits for sid in COVERAGE_IDS):
         return None
-    note = (
-        'One option among the above: a self-hosted nuthatch nest can serve your own accounts\' '
-        f'history to rotki as an indexer ({", ".join(sorted(chains))} affected here). It is not in '
-        f'a rotki release. The unofficial fork {NEST_FORK} offers it on every EVM chain '
-        '(enable_nuthatch_indexer)'
+    return (
+        "Our rotki fork is closed. Please use upstream rotki "
+        "(https://github.com/rotki/rotki), which is great software. "
+        "We'll keep contributing upstream, and we're open any time the rotki team "
+        "wants to revisit a local-indexer idea."
     )
-    if 'ethereum' in chains:
-        note += f'; for Ethereum only, the open upstream PR {NEST_UPSTREAM_PR} adds it too'
-    return note + '.'
 
 
 # Order matters: the first matching signature claims the line.
